@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-soccer}
+      POSTGRES_USER: ${POSTGRES_USER:-soccer}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-soccer}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/docker/postgres-init.sql:/docker-entrypoint-initdb.d/postgres-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-soccer} -d ${POSTGRES_DB:-soccer}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Optional: Ollama running in Docker instead of natively on the host.
+  # Not started by default (`docker compose up`) since GPU passthrough and
+  # native-vs-container performance vary a lot across macOS/Linux/Windows.
+  # Opt in with: docker compose --profile ollama up
+  #
+  # If you run Ollama natively instead (recommended on macOS - see README),
+  # leave OLLAMA_BASE_URL=http://localhost:11434 in .env and ignore this
+  # service entirely.
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  pgdata:
+  ollama_models:
