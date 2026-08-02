@@ -11,6 +11,7 @@ already computed, it never invents them.
 
 from __future__ import annotations
 
+import httpx
 from langgraph.graph import END, START, StateGraph
 
 from app.agents.analytics import analytics_node
@@ -61,7 +62,16 @@ async def response_node(state: AgentState) -> AgentState:
     )
 
     llm = get_llm_client()
-    answer = await llm.generate(prompt, system=_SYSTEM_PROMPT)
+    try:
+        answer = await llm.generate(prompt, system=_SYSTEM_PROMPT)
+    except httpx.HTTPError:
+        state["answer"] = (
+            "The local LLM isn't reachable. Make sure Ollama is running and "
+            "that OLLAMA_MODEL has been pulled (see README) - the underlying "
+            f"statistics were computed correctly:\n{metrics_lines}"
+        )
+        state["evidence"] = []
+        return state
 
     state["answer"] = answer
     state["evidence"] = [
