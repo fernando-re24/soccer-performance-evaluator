@@ -6,7 +6,7 @@ from app.database.models import Competition, Match, Player, PlayerMatchStats, Se
 from app.tools import analytics as analytics_tools
 from app.tools import database as db_tools
 
-UTC = datetime.timezone.utc
+UTC = datetime.UTC
 
 
 @pytest.fixture

@@ -14,7 +14,7 @@ import uuid
 from sqlalchemy.orm import Session
 
 from app.database import repositories
-from app.database.models import Match, PlayerMatchStats
+from app.database.models import Match
 
 # Metrics compared between a single match and a player's season average.
 # Keyed by the label used in API responses -> the PlayerMatchStats attribute.

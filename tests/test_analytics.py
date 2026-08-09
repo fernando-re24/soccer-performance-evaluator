@@ -5,7 +5,7 @@ import pytest
 from app.analytics import performance
 from app.database.models import Competition, Match, Player, PlayerMatchStats, Season, Team
 
-UTC = datetime.timezone.utc
+UTC = datetime.UTC
 
 
 @pytest.fixture

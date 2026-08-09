@@ -5,7 +5,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.database.models import Match, Player, PlayerMatchStats, Team
 
-UTC = datetime.timezone.utc
+UTC = datetime.UTC
 
 
 def _make_team(db, name="FC Test") -> Team:
