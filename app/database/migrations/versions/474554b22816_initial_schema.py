@@ -1,16 +1,15 @@
 """initial schema
 
 Revision ID: 474554b22816
-Revises:
+Revises: 
 Create Date: 2026-08-19 21:49:25.397207
 
 """
 from collections.abc import Sequence
 
-from alembic import op
 import pgvector.sqlalchemy
 import sqlalchemy as sa
-
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = '474554b22816'

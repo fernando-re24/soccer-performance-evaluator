@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from app.database.models import Competition, Match, Player, PlayerMatchStats, Season, Team
 from app.main import app
 
-UTC = datetime.timezone.utc
+UTC = datetime.UTC
 
 
 class _FakeLLMClient:
